@@ -2,6 +2,11 @@
 
 ## 14 de diciembre de 2026
 
+### Modo invitado y versión adaptable
+- Nueva opción «Entrar como invitado» en la entrada, con un aviso claro: no se guarda nada y el feedback es más general.
+- En modo invitado: botón «Invitado · Crear cuenta» en la barra de arriba y avisos en Resultados, Encuestas, Tocadiscos, Mi lista y Novedades.
+- Web revisada en móvil, iPad (vertical y horizontal) y ordenador: menú, tocadiscos, tabla de opciones, mapa de géneros, «Desde tu bucle», «Hoy en UNLOOP» y «Cómo funciona».
+
 ### Spotify activado
 - Client ID de la app de Spotify añadido: el botón «Continuar con Spotify» ya inicia sesión de verdad en esta web.
 

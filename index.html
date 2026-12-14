@@ -67,6 +67,13 @@ button{font:inherit;color:inherit;cursor:pointer}
         <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
         <button class="gsub" type="submit">Entrar</button>
       </form>
+      <div class="gguest"><button type="button" class="glink" id="gguest" style="justify-self:center">Entrar como invitado</button></div>
+    </div>
+    <div id="gguestp" hidden>
+      <div class="gwarn"><b>Modo invitado</b><p>Puedes probar toda la web: las encuestas, el tocadiscos, los artistas… Pero ten en cuenta que:</p>
+        <ul><li><strong>No se guarda nada.</strong> Tus encuestas, tus resultados y tu lista desaparecen al cerrar la web.</li><li><strong>El feedback es más general.</strong> Sin cuenta ni Spotify no conocemos de verdad lo que escuchas, así que las recomendaciones son menos reales y menos específicas.</li></ul></div>
+      <button class="gsub" id="gguestgo" style="width:100%">Entrar como invitado</button>
+      <button class="glink" id="gguestback" style="display:block;margin:10px auto 0">← Mejor crear una cuenta</button>
     </div>
     <div id="gsp" hidden>
       <div class="gsp-top"><span class="sdot2"></span><div><strong>Conecta tu Spotify</strong><span>UNLOOP leerá tus artistas más escuchados para crear tu cuenta.</span></div></div>
@@ -94,7 +101,9 @@ nav.top a.l:hover{color:var(--rosa)}
 nav.top .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .burger{display:flex;width:48px;height:44px;border-radius:999px;border:0;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .burger i{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
-@media(max-width:1060px){nav.top a.l.hide{display:none}}
+@media(max-width:1060px){nav.top a.l{font-size:14px;padding:8px 10px}}
+@media(max-width:900px){nav.top a.l.hide{display:none}}
+nav.top a.l{white-space:nowrap}
 #gate{position:fixed;inset:0;z-index:51;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.42);overflow:auto}
 #gate[hidden]{display:none}
 #gate [hidden]{display:none!important}
@@ -181,6 +190,7 @@ body.menu-open{overflow:hidden}
   <a class="l hide" href="#generos" data-v="explorar">Explorar</a>
   <a class="l hide" href="#about" data-v="sobre">Sobre UNLOOP</a>
   <a class="btn" href="#encuestas">Empezar</a>
+  <button class="gpill" id="gpill" data-tocuenta hidden title="Estás como invitado: no se guarda nada. Pulsa para crear tu cuenta.">● <span>Invitado ·</span> Crear cuenta</button>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
 </nav>
 <div class="fmenu" id="dmenu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
@@ -290,9 +300,9 @@ body.menu-open{overflow:hidden}
 <div class="band"><div class="wrap">
   <div class="ab-head"><h2>Compara las opciones</h2><p class="lead">Todas llevan al mismo sitio. Cambia lo que necesitas y lo precisas que son.</p></div>
   <div class="cmp-w"><table class="cmp"><thead><tr><th>Opción</th><th>Tiempo</th><th>Qué necesitas</th><th>Qué obtienes</th></tr></thead><tbody>
-    <tr><td style="color:var(--rosa)">Hacer la encuesta</td><td>1 minuto</td><td>Nada: solo responder</td><td>Recomendaciones según lo que nos cuentas</td></tr>
-    <tr><td style="color:var(--nar)">Conectar tu app</td><td>30 segundos</td><td>Tu email</td><td>Un perfil de escucha de ejemplo (demo) y recomendaciones</td></tr>
-    <tr><td style="color:var(--azul)">Subir tu historial</td><td>Unos días para recibir tus datos de la app, y luego 1 minuto</td><td>El archivo de datos que te da Spotify, Apple Music o Amazon Music</td><td>Recomendaciones a partir de lo que escuchas de verdad</td></tr>
+    <tr><td style="color:var(--rosa)">Hacer la encuesta</td><td data-l="Tiempo">1 minuto</td><td data-l="Qué necesitas">Nada: solo responder</td><td data-l="Qué obtienes">Recomendaciones según lo que nos cuentas</td></tr>
+    <tr><td style="color:var(--nar)">Conectar tu app</td><td data-l="Tiempo">30 segundos</td><td data-l="Qué necesitas">Tu email</td><td data-l="Qué obtienes">Un perfil de escucha de ejemplo (demo) y recomendaciones</td></tr>
+    <tr><td style="color:var(--azul)">Subir tu historial</td><td data-l="Tiempo">Unos días para recibir tus datos de la app, y luego 1 minuto</td><td data-l="Qué necesitas">El archivo de datos que te da Spotify, Apple Music o Amazon Music</td><td data-l="Qué obtienes">Recomendaciones a partir de lo que escuchas de verdad</td></tr>
   </tbody></table></div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -314,6 +324,7 @@ body.menu-open{overflow:hidden}
 .conn .sdot{width:56px;height:56px;border-radius:50%;flex:none}
 .conn .link{display:flex;align-items:center;gap:10px}
 .conn .link i{width:28px;height:2px;background:rgba(255,255,255,.4)}
+@media(max-width:600px){.conn{padding:20px}.conn .link{display:none}}
 .conn input{min-height:52px;border-radius:999px;border:0;padding:0 22px;font:16px var(--b);background:#fff;color:#000;width:100%}
 .bar{height:6px;border-radius:3px;background:var(--g2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF7D00,#FF0EB8,#2037DC);transition:width 1.4s ease-in-out}
 .demo{font-size:13px;color:var(--mut)}
@@ -407,6 +418,7 @@ body.menu-open{overflow:hidden}
       <p class="mut">Tu bucle</p>
       <h1 id="rtitle">Esto es lo que escuchas.</h1>
       <p class="lead" id="rsum" style="margin:0 0 16px"></p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: estos resultados no se guardan y son más generales. Con una cuenta o tu Spotify serían más reales y específicos.</span><button data-tocuenta>Crear mi cuenta</button></p>
       <div class="chips" id="rchips"></div>
       <div class="rowbtns" style="margin-top:24px"><button class="btn" id="again">Otra ronda</button><a class="btn o" href="#encuesta">Cambiar respuestas</a></div>
     </div>
@@ -438,6 +450,7 @@ body.menu-open{overflow:hidden}
   <p class="mut">Mis descubrimientos</p>
   <h1>Mi lista</h1>
   <p class="lead" style="margin:0">Lo que guardas con ♥ se queda aquí, en este navegador.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: tu lista se borra al cerrar la web.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <div class="saved" id="saved"></div>
   <div class="rowbtns"><button class="btn" id="copy">Copiar lista</button><a class="btn o" href="#empezar">Descubrir más</a></div>
   <p class="note" id="copystat" aria-live="polite"></p>
@@ -535,6 +548,7 @@ body.menu-open{overflow:hidden}
   <p class="mut">Encuestas</p>
   <h1>Encuestas</h1>
   <p class="lead" style="margin:0">Tres maneras de empezar. Ninguna tarda más de un minuto.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes hacer las encuestas, pero tus respuestas no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <div class="qhub" id="qhub">
     <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
     <button class="qh" data-quiz="loop" style="--r:.8deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--nar)"></i>6 preguntas</span><h3>¿Cuánto repites?</h3><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><span class="go">→</span></button>
@@ -597,6 +611,7 @@ body.menu-open{overflow:hidden}
 .pads button{min-height:56px;border-radius:16px;border:0;background:#111;color:#fff;font-size:15px}
 .pads button[aria-pressed=true]{background:#FF0EB8}
 .pads button:disabled{opacity:.35}
+@media(max-width:600px){.pads{grid-template-columns:1fr 1fr}.pads button{min-height:48px;font-size:14px}}
 .xf{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
 .xf input{flex:1;accent-color:#FF0EB8}
 .djnote{font-size:13px;color:#444;margin-top:12px}
@@ -606,6 +621,7 @@ body.menu-open{overflow:hidden}
   <p class="mut">Tocadiscos</p>
   <h1>Pincha tu propio bucle</h1>
   <p class="lead" style="margin:0">Haz de DJ con las canciones que te ha descubierto UNLOOP. No hace falta saber nada: son cuatro pasos.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <ol class="djsteps">
     <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Toca de dónde salen: tus resultados de la encuesta, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
     <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar con la primera canción. También puedes tocar cualquier canción de la cola.</span></li>
@@ -671,7 +687,7 @@ body.menu-open{overflow:hidden}
 .ar-lv>div{border-radius:28px;padding:clamp(18px,2.4vw,28px);color:#000}
 .ar-lv h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 4px}.ar-lv>div>p{margin:0 0 14px;font-size:14px}
 .ar-lv .ai{background:rgba(0,0,0,.12);color:#000}.ar-lv .ai small{color:rgba(0,0,0,.7)}.ar-lv .ai button{border-color:rgba(0,0,0,.5);color:#000}
-@media(max-width:800px){.ar-lv{grid-template-columns:1fr}}
+@media(max-width:1000px){.ar-lv{grid-template-columns:1fr}}
 .ai{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--g1);margin-bottom:8px}
 .ai .av{width:46px;height:46px;border-radius:50%;flex:none}
 .ai div{flex:1;min-width:0}.ai b{display:block;font-family:var(--h);font-weight:400;font-size:16px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -770,6 +786,21 @@ body.menu-open{overflow:hidden}
 .gig a{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);text-decoration:none;white-space:nowrap}
 .gig a:hover{border-color:var(--rosa);color:var(--rosa)}
 .nov-empty{background:var(--g1);border-radius:24px;padding:24px;grid-column:1/-1}
+
+@media(max-width:700px){.gmap{overflow-x:auto}.gmap svg{min-width:640px}}
+@media(max-width:700px){.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}.cmp tr{padding:16px;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:4px 0}.cmp td[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px;font-family:var(--b)}}
+@media(min-width:701px) and (max-width:1000px){.today3{grid-template-columns:1fr 1fr}.today3>a:first-child{grid-column:span 2}.stats4 b{font-size:clamp(30px,5vw,44px)}}
+@media(max-width:900px){.hsteps li{grid-template-columns:110px minmax(0,1fr)}.hn{font-size:clamp(56px,12vw,96px)}}
+@media(max-width:600px){.hsteps li{grid-template-columns:1fr}}
+.gguest{text-align:center;margin-top:14px}
+.gwarn{background:var(--g1);border-radius:20px;padding:18px 20px;margin-bottom:16px;border-left:6px solid var(--ama)}
+.gwarn b{font-family:var(--h);font-weight:400;font-size:20px}.gwarn p{margin:8px 0 6px;font-size:15px}.gwarn ul{margin:0;padding-left:18px;font-size:14px;color:rgba(255,255,255,.85);display:grid;gap:6px}
+.gnote{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--g1);border-left:6px solid var(--ama);border-radius:18px;padding:14px 18px;margin:20px 0 0;font-size:15px}
+.gnote[hidden]{display:none}.gnote button{background:var(--ama);color:#000;border:0;border-radius:999px;padding:8px 16px;font-size:14px}
+.gpill{display:inline-block;border:1px solid var(--ama);color:var(--ama);border-radius:999px;padding:7px 12px;font-size:13px;background:transparent;white-space:nowrap}
+.gpill[hidden]{display:none}
+@media(max-width:420px){.gpill span{display:none}}
+@media(min-width:901px) and (max-width:1060px){.gpill span{display:none}}
 .ab-top{padding-bottom:0;min-height:0!important}
 .ab-hero2{display:block}
 .ab-wave{display:block;width:100%;height:clamp(120px,18vw,240px);margin-top:16px;animation:sway 3.2s ease-in-out infinite}
@@ -997,6 +1028,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="mut">Novedades</p>
     <h1>Novedades de tus artistas</h1>
     <p class="lead" style="margin:0" id="novlead">Lo último que han sacado y dónde mirar si tienen conciertos cerca.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: aquí salen artistas de ejemplo. Con tu cuenta y tu Spotify verías los de tus artistas.</span><button data-tocuenta>Crear mi cuenta</button></p>
     <div class="nov-con" id="novcon" hidden></div>
     <div class="stats4" id="novstats"></div>
   </div></div>
@@ -1034,7 +1066,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+window.__guest=(()=>{try{return sessionStorage.getItem('unloop.in')==='guest'}catch(e){return false}})();
+const GMEM=new Map(),GK=k=>!/^unloop\.(accounts|user|sp\.)/.test(k);
+const store={get(k,d){if(window.__guest&&GK(k))return GMEM.has(k)?GMEM.get(k):d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(window.__guest&&GK(k)){GMEM.set(k,v);return}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const COL={nar:'#FF7D00',ama:'#EEC800',rosa:'#FF0EB8',lila:'#A43BF1',azul:'#2037DC'};
 
 /* ---------- genre map: key: [label, x, y] ---------- */
@@ -1245,9 +1279,10 @@ function keepLocal(){ACC[ME.id]=ME;store.set('unloop.accounts',ACC);store.set('u
 let wq=Promise.resolve();
 function dbWrite(full){const rec=Object.assign({},ME);delete rec.id;wq=wq.then(async()=>{const db=await getDB();if(!db)return;const ref=db.doc('registros/'+ME.id);
   try{if(full)throw 0;await ref.update(rec)}catch(e){try{rec.guardado_en='Base de datos';await ref.set(rec);if(ME.guardado_en!=='Base de datos'){ME.guardado_en='Base de datos';keepLocal()}}catch(e2){}}})}
-function push(f){if(!ME)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
+function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__guest){intro.remove();$('#gate').remove();return}
   if(ME&&ss.get('unloop.in')===ME.id){intro.remove();$('#gate').remove();
     if(SP_RET)spFinish().then(d=>{spApply(d);push({app:'Spotify',spotify_top:d.arts.join(', '),registro:ME.registro||'Spotify'});compute();location.hash=d.after==='novedades'?'novedades':'resultados';NOVC=null;if(d.after==='novedades')renderNov()}).catch(err=>{location.hash='importar';setTimeout(()=>alertBox(err.message),300)});
     return}
@@ -1267,6 +1302,10 @@ function push(f){if(!ME)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
     if(ME.generos_fav&&!S.genres.length){S.genres=ME.gen_keys||[];save()}
     $('#fmuser').textContent='Hola, '+ME.nombre;location.hash=location.hash||'#inicio'};
   $('#gcont').addEventListener('click',()=>enter(false));
+  $('#gguest').addEventListener('click',()=>{$('#gforms').hidden=true;$('#gwho').hidden=true;$('#gguestp').hidden=false;$('#gstat').textContent='';$('#gguestgo').focus()});
+  $('#gguestback').addEventListener('click',()=>{$('#gguestp').hidden=true;$('#gforms').hidden=false;tab('reg')});
+  $('#gguestgo').addEventListener('click',()=>{window.__guest=true;ME=null;ss.set('unloop.in','guest');Object.assign(S,{seeds:[],genres:[],energy:0,langs:[],adv:2,fileTop:[],res:null});saved=[];moodList=[];
+    gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);guestUI();location.hash=location.hash||'#inicio';route()});
   const spConnected=(d)=>{const box=$('#gsp');box.hidden=false;$('#gforms').hidden=true;$('#gwho').hidden=true;
     box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectado con Spotify</strong><span>'+esc(d.name)+', esto es lo que más escuchas:</span></div></div><div class="gchips">'+(d.arts.length?d.arts.map(a=>'<span>'+esc(a)+'</span>').join(''):'<span>Todavía no hay suficientes escuchas en esta cuenta</span>')+'</div><label class="gchk" style="display:flex;gap:10px;margin-bottom:14px;font-size:14px"><input type="checkbox" id="sp-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label><button class="gsub" id="gspgo" style="width:100%">Entrar en UNLOOP</button>';
     $('#gspgo').addEventListener('click',async()=>{if(!$('#sp-ok').checked){$('#gstat').textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}
@@ -1305,6 +1344,10 @@ function push(f){if(!ME)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
 })();
 if(ME)$('#fmuser').textContent='Hola, '+ME.nombre;
 $('#flogoimg').src=$('.mark img').src;$('#ftop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+function guestUI(){const g=!!window.__guest;$$('[data-guest]').forEach(e=>e.hidden=!g);const p=$('#gpill');if(p)p.hidden=!g;if(g){$('#fmuser').textContent='Modo invitado';$('#logout').textContent='Crear cuenta'}}
+function toAccount(){try{sessionStorage.removeItem('unloop.in')}catch(e){}location.hash='';location.reload()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tocuenta]')){e.preventDefault();toAccount()}});
+setTimeout(guestUI,0);
 $('#logout').addEventListener('click',()=>{try{sessionStorage.removeItem('unloop.in')}catch(e){}try{localStorage.removeItem('unloop.user')}catch(e){}location.hash='';location.reload()});
 
 
