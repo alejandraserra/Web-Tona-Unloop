@@ -2,6 +2,9 @@
 
 ## 14 de diciembre de 2026
 
+### Spotify activado
+- Client ID de la app de Spotify añadido: el botón «Continuar con Spotify» ya inicia sesión de verdad en esta web.
+
 ### Subida a GitHub
 - Primera versión de la web publicada en GitHub (`index.html`).
 - README y registro de cambios añadidos.
