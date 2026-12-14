@@ -2,6 +2,11 @@
 
 ## 14 de diciembre de 2026
 
+### Buscador en el tocadiscos
+- Nuevo buscador: busca cualquier canción o artista y pulsa «▶ Poner» para que suene ya o «+ Cola» para añadirla a la cola.
+- Se combinan las canciones que propone UNLOOP con las que elige cada persona.
+- Aviso en la versión de demostración: allí no suenan las canciones reales y se enlaza a la web publicada.
+
 ### Tocadiscos nuevo
 - Suenan fragmentos reales de 30 segundos de cada canción (vistas previas de Apple Music), con la portada del disco en el vinilo y en la cola.
 - «Mezclar con la siguiente» hace un fundido real de 6 segundos entre canciones; al acabar un fragmento, mezcla solo con la siguiente.

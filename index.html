@@ -626,14 +626,18 @@ body.menu-open{overflow:hidden}
   <p class="lead" style="margin:0">Haz de DJ con las canciones que te ha descubierto UNLOOP. No hace falta saber nada: son cuatro pasos.</p>
   <p class="gnote" data-guest hidden><span>Estás como invitado: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <ol class="djsteps">
-    <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Toca de dónde salen: tus resultados de la encuesta, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
+    <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Busca cualquier canción o carga una lista: tus resultados, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
     <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar con la primera canción. También puedes tocar cualquier canción de la cola.</span></li>
     <li><b style="background:var(--lila)">3</b><strong>Mezcla</strong><span>«Mezclar con la siguiente» pasa poco a poco a la próxima canción, como un DJ. Si lo prefieres, mueve tú la barra de A a B.</span></li>
     <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Filtro, Eco y Corte cambian el sonido. Arrastra el disco para hacer scratch y usa la barra vertical para ir más rápido o más lento.</span></li>
   </ol>
   <div class="djwrap">
     <div>
-      <p class="djlab"><i>1</i>¿De dónde salen las canciones?</p>
+      <p class="djdemo" id="djdemo" hidden>En esta versión no se pueden reproducir las canciones reales: suena un ritmo generado. Para escucharlas de verdad, abre <a href="https://alejandraserra.github.io/Web-Tona-Unloop/#tocadiscos" target="_blank" rel="noopener">la web de UNLOOP ↗</a>.</p>
+      <p class="djlab"><i>1</i>Busca lo que quieras pinchar</p>
+      <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Canción o artista, p. ej. Goteo" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
+      <div class="djres" id="djres" aria-live="polite"></div>
+      <p class="djlab" style="margin-top:18px">O carga una lista entera</p>
       <div class="srcs" id="srcs">
         <button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="paste">Mi playlist</button><button data-src="rand">Al azar</button>
       </div>
@@ -804,6 +808,15 @@ body.menu-open{overflow:hidden}
 .gpill[hidden]{display:none}
 @media(max-width:420px){.gpill span{display:none}}
 @media(min-width:901px) and (max-width:1060px){.gpill span{display:none}}
+
+.djdemo{background:#111;color:#fff;border-radius:16px;padding:12px 16px;font-size:14px;margin:0 0 16px;border-left:5px solid var(--ama)}.djdemo[hidden]{display:none}.djdemo a{color:var(--ama)}
+.djsearch{display:flex;gap:8px;margin-bottom:10px}.djsearch input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1px solid #999;padding:0 18px;font:16px var(--b);background:#fff;color:#111}
+.djsearch button{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#fff;font-size:15px}
+.djres{display:grid;gap:8px;margin-bottom:6px}.djres:empty{display:none}
+.dr{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px;color:#111}
+.dr .cv{width:44px;height:44px;border-radius:8px;flex:none}.dr div{flex:1;min-width:0}.dr b{display:block;font-family:var(--h);font-weight:400;font-size:15px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dr small{display:block;font-size:12px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr button{flex:none;border:1px solid #111;background:transparent;color:#111;border-radius:999px;padding:6px 10px;font-size:13px}.dr button.p{background:#FF0EB8;border-color:#FF0EB8;color:#fff}
+.djres .mut2{font-size:13px;color:#555;margin:0}
 .ab-top{padding-bottom:0;min-height:0!important}
 .ab-hero2{display:block}
 .ab-wave{display:block;width:100%;height:clamp(120px,18vw,240px);margin-top:16px;animation:sway 3.2s ease-in-out infinite}
@@ -1738,7 +1751,7 @@ async function lookup(t){const k=norm(t.n+'|'+t.s);if(PREV.has(k))return PREV.ge
   try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=5&country=es&term='+encodeURIComponent((t.n+' '+(t.s||'')).trim()),5000);
     const rs=(d&&d.results||[]).filter(r=>r.previewUrl&&/^https:\/\//.test(r.previewUrl));const nn=norm(t.n);const r=rs.find(x=>norm(x.artistName||'').includes(nn)||nn.includes(norm(x.artistName||'')))||rs[0];
     const v=r?{url:r.previewUrl,art:/^https:\/\//.test(r.artworkUrl100||'')?r.artworkUrl100.replace('100x100bb','600x600bb'):'',link:/^https:\/\//.test(r.trackViewUrl||'')?r.trackViewUrl:'',title:r.trackName,artist:r.artistName}:null;PREV.set(k,v);return v}
-  catch(e){if(e==='error')PREV_OFF=true;PREV.set(k,null);return null}}
+  catch(e){if(e==='error'){PREV_OFF=true;const n=$('#djdemo');if(n)n.hidden=false}PREV.set(k,null);return null}}
 function loadEl(url,cors){return new Promise((res,rej)=>{const el=new Audio();if(cors)el.crossOrigin='anonymous';el.preload='auto';el.loop=false;el.preservesPitch=false;el.mozPreservesPitch=false;el.webkitPreservesPitch=false;
   const ok=()=>{cl();res(el)},ko=()=>{cl();rej('err')},cl=()=>{el.removeEventListener('canplay',ok);el.removeEventListener('error',ko)};el.addEventListener('canplay',ok);el.addEventListener('error',ko);el.src=url;el.load();setTimeout(()=>{if(el.readyState<2){cl();rej('timeout')}},8000)})}
 async function makeAudioDeck(t,pv){let el=null,wa=false;
@@ -1790,8 +1803,20 @@ async function play(i,mix){ if(!initAudio()||!queue[i]) return; AC.resume(); con
     const rt=setInterval(()=>{ if(tok!==playTok){clearInterval(rt);mixing=false;return} const k=Math.min(1,(performance.now()-t0)/dur);$('#xf').value=from+(to-from)*k;xfApply(); if(k>=1){ clearInterval(rt); killDeck(cur); decks[1-other]=null; active=other; mixing=false; fxAvail() } },40);
   } else { killDeck(decks[0]); killDeck(decks[1]); decks=[null,null]; active=0; mixing=false; decks[0]=nd; $('#xf').value=0; xfApply(); startDeck(nd); }
   fxAvail(); $('#deck').classList.add('on'); djHint(); }
+let djFound=[];
+async function djSearch(q){const box=$('#djres');q=q.trim();if(!q){box.innerHTML='';return}box.innerHTML='<p class="mut2">Buscando…</p>';let list=[],from='apple';
+  if(!PREV_OFF){try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=8&country=es&term='+encodeURIComponent(q),6000);
+    list=(d&&d.results||[]).filter(r=>r.trackName&&r.artistName).map(r=>{const t={n:r.artistName,s:r.trackName};if(r.previewUrl&&/^https:\/\//.test(r.previewUrl))PREV.set(norm(t.n+'|'+t.s),{url:r.previewUrl,art:/^https:\/\//.test(r.artworkUrl100||'')?r.artworkUrl100.replace('100x100bb','600x600bb'):'',link:/^https:\/\//.test(r.trackViewUrl||'')?r.trackViewUrl:''});return t})}
+    catch(e){if(e==='error'){PREV_OFF=true;$('#djdemo').hidden=false}}}
+  if(!list.length){from='cat';const nq=norm(q);list=ART.filter(a=>norm(a.n).includes(nq)||norm(a.s).includes(nq)).slice(0,8).map(a=>({n:a.n,s:a.s}))}
+  djFound=list;
+  box.innerHTML=list.length?(from==='cat'?'<p class="mut2">Resultados del catálogo de UNLOOP</p>':'')+list.map((t,i)=>`<div class="dr"><span class="cv" style="background:${artBg(t)}"></span><div><b>${esc(t.s)}</b><small>${esc(t.n)}</small></div><button class="p" data-dp="${i}" aria-label="Poner ${esc(t.s)} ya">▶ Poner</button><button data-dq="${i}" aria-label="Añadir ${esc(t.s)} a la cola">+ Cola</button></div>`).join(''):'<p class="mut2">No hemos encontrado esa canción. Prueba con el nombre del artista.</p>'}
+$('#djsf').addEventListener('submit',e=>{e.preventDefault();djSearch($('#djq').value)});
+$('#djres').addEventListener('click',e=>{const p=e.target.closest('[data-dp]'),a=e.target.closest('[data-dq]');if(!p&&!a)return;const t=Object.assign({},djFound[+(p||a).dataset[p?'dp':'dq']]);
+  if(a){queue.push(t);drawQueue();a.textContent='✓ En la cola';a.disabled=true;return}
+  const at=qPos<0?0:qPos+1;queue.splice(at,0,t);drawQueue();const on=decks.some(d=>d&&d.on);play(at,on)});
 function autoMix(){ if(mixing||!queue.length) return; play((qPos+1)%queue.length,true) }
-function djOpen(){ const dots=$('#dots'); if(!dots.innerHTML){ let s=''; for(let r of [48.2,46.4]) for(let k=0;k<90;k++){const a=k/90*Math.PI*2;s+=`<circle cx="${50+Math.cos(a)*r}" cy="${50+Math.sin(a)*r}" r="${r>47?.8:.6}" fill="#eee"/>`} dots.innerHTML=s;
+function djOpen(){ if(PREV_OFF) $('#djdemo').hidden=false;  const dots=$('#dots'); if(!dots.innerHTML){ let s=''; for(let r of [48.2,46.4]) for(let k=0;k<90;k++){const a=k/90*Math.PI*2;s+=`<circle cx="${50+Math.cos(a)*r}" cy="${50+Math.sin(a)*r}" r="${r>47?.8:.6}" fill="#eee"/>`} dots.innerHTML=s;
     $('#mats').innerHTML=MATS.map(([n,bg],i)=>`<button data-mat="${i}" aria-pressed="${i===mat}" aria-label="Slipmat ${n}" title="${n}" style="background:${bg}"></button>`).join(''); setMat(mat) }
   if(djSrc) loadQueue(djSrc); else loadQueue(S.res||S.seeds.length?'res':moodList.length?'mood':'rand') }
 function setMat(i){ mat=i; $('#rec').style.background=MATS[i][2]; $$('#mats button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mat===i)) }
