@@ -113,6 +113,9 @@ nav.top a.l{white-space:nowrap}
 .gcard .gl{color:var(--mut);margin:0 0 20px;font-size:16px}
 .gspot{width:100%;min-height:54px;border-radius:999px;border:0;background:#1ED760;color:#000;font-family:var(--h);font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px}
 .gspot span,.sdot2{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8,#000 70%);flex:none}
+.gspot:not(.real) span{display:none}
+#gate:not(.spreal) .sdot2{display:none}
+#gate.spreal .sdot2{background:var(--spi) center/cover!important}
 .gspot.real{background:#191414;color:#fff;border:1.5px solid #1ED760}.gspot.real span{width:30px;height:30px}
 .gor{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:18px 0}.gor::before,.gor::after{content:"";flex:1;height:1px;background:var(--line)}
 .gsp-top{display:flex;gap:14px;align-items:center;margin-bottom:18px}.gsp-top .sdot2{width:46px;height:46px;background:radial-gradient(circle at 30% 30%,#fff5,#1ED760 60%)}
@@ -1311,7 +1314,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
     $('#gspgo').addEventListener('click',async()=>{if(!$('#sp-ok').checked){$('#gstat').textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}
       const id=await uid(d.email),old=ACC[id];ME=Object.assign({},old||{},{id,nombre:d.name,email:d.email,app:'Spotify',registro:'Spotify',spotify_top:d.arts.join(', '),generos_fav:d.gk.slice(0,3).map(k=>G[k][0]).join(', '),gen_keys:d.gk.slice(0,3),alta:(old&&old.alta)||nowS(),ultimo_acceso:nowS(),accesos:old?(+old.accesos||0)+1:1,guardado_en:(old&&old.guardado_en)||'Este navegador'});
       keepLocal();spApply(d);dbWrite(true);await Promise.race([wq,new Promise(r=>setTimeout(r,3000))]);enter(true);if(d.arts.length){compute();location.hash='resultados'}})};
-  if(SP_REAL){const sp=$('#gspot span');sp.style.background='url('+SPICON+') center/cover';$('#gspot').classList.add('real')}
+  if(SP_REAL){const sp=$('#gspot span');sp.style.background='url('+SPICON+') center/cover';$('#gspot').classList.add('real');gate.classList.add('spreal');gate.style.setProperty('--spi','url('+SPICON+')')}
   if(SP_REAL){$('#gspot').addEventListener('click',()=>{$('#gstat').textContent='Abriendo Spotify…';spLogin('gate')})}
   else $('#gspot').addEventListener('click',()=>{$('#gforms').hidden=true;$('#gsp').hidden=false;$('#gstat').textContent='';$('#s-nombre').focus()});
   $('#gspback').addEventListener('click',()=>{$('#gsp').hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=''});

@@ -2,6 +2,10 @@
 
 ## 14 de diciembre de 2026
 
+### Botón de Spotify
+- Logo de Spotify en «Continuar con Spotify» y en el panel «Conectado con Spotify» (inicio de sesión real).
+- En la versión de demostración se quita la redonda vacía del botón.
+
 ### Modo invitado y versión adaptable
 - Nueva opción «Entrar como invitado» en la entrada, con un aviso claro: no se guarda nada y el feedback es más general.
 - En modo invitado: botón «Invitado · Crear cuenta» en la barra de arriba y avisos en Resultados, Encuestas, Tocadiscos, Mi lista y Novedades.
