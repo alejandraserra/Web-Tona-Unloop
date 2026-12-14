@@ -2,6 +2,13 @@
 
 ## 14 de diciembre de 2026
 
+### Tocadiscos nuevo
+- Suenan fragmentos reales de 30 segundos de cada canción (vistas previas de Apple Music), con la portada del disco en el vinilo y en la cola.
+- «Mezclar con la siguiente» hace un fundido real de 6 segundos entre canciones; al acabar un fragmento, mezcla solo con la siguiente.
+- La barra de velocidad cambia la velocidad del disco y el scratch mueve la canción hacia delante y hacia atrás.
+- Filtro, Eco y Corte funcionan sobre la canción real.
+- Si una canción no tiene vista previa (o en la versión de demostración), suena el ritmo generado como antes.
+
 ### Botón de Spotify
 - Logo de Spotify en «Continuar con Spotify» y en el panel «Conectado con Spotify» (inicio de sesión real).
 - En la versión de demostración se quita la redonda vacía del botón.
